@@ -18,10 +18,13 @@
 <body class="bg-neutral-100 p-4 text-slate-800">
 
     <div id="app" class="max-w-3xl mx-auto">
-        <!-- 導覽切換按鈕 -->
-        <div class="flex justify-end mb-4">
-            <a href="particle_master.html" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-all shadow-sm">
-                <i data-lucide="arrow-right-left" class="w-3 h-3"></i> 切換至助詞練習
+        <!-- 導覽切換區 -->
+        <div class="flex justify-end gap-2 mb-4">
+            <a href="particle_master.html" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-[10px] font-bold text-amber-600 hover:bg-amber-50 transition-all shadow-sm">
+                <i data-lucide="layers" class="w-3 h-3"></i> 助詞練習
+            </a>
+            <a href="connectors_master.html" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-[10px] font-bold text-emerald-600 hover:bg-emerald-50 transition-all shadow-sm">
+                <i data-lucide="git-branch" class="w-3 h-3"></i> 接續詞練習
             </a>
         </div>
 
@@ -39,7 +42,7 @@
             </div>
         </header>
 
-        <!-- Main Quiz Area -->
+        <!-- Main Quiz -->
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
             <div id="verb-header" class="bg-indigo-600 p-8 text-white text-center relative transition-colors duration-500">
                 <div id="verb-type" class="absolute top-4 left-6 px-3 py-1 bg-white/20 rounded-full text-[10px] font-bold">動詞種類</div>
@@ -50,60 +53,33 @@
             </div>
 
             <div class="p-6 md:p-8">
-                <!-- Construction Preview -->
                 <div class="flex justify-center items-center gap-2 mb-10 h-20">
                     <div id="display-stem" class="min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300">選擇語幹</div>
                     <div class="text-3xl text-slate-300 font-light">+</div>
                     <div id="display-suffix" class="min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300">選擇接續</div>
                 </div>
 
-                <!-- Selection Options -->
                 <div class="space-y-8">
                     <div>
-                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">1. 選擇語幹 (對應地圖段位或音便)</label>
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">1. 選擇語幹 (對應地圖段位)</label>
                         <div id="stem-options" class="flex flex-wrap gap-2"></div>
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">2. 選擇助動詞零件 (接續)</label>
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">2. 選擇接續 (助動詞零件)</label>
                         <div id="suffix-options" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
-                <!-- Control Buttons -->
                 <div class="mt-10 flex gap-4">
-                    <button id="check-btn" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-black text-xl shadow-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all">
-                        確認組合
-                    </button>
-                    <button id="next-btn" class="px-6 py-4 bg-slate-100 text-slate-500 rounded-2xl hover:bg-slate-200 transition-all">
-                        <i data-lucide="rotate-ccw"></i>
-                    </button>
+                    <button id="check-btn" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-black text-xl shadow-lg hover:bg-indigo-700 transition-all">確認組合</button>
+                    <button id="next-btn" class="px-6 py-4 bg-slate-100 text-slate-500 rounded-2xl hover:bg-slate-200 transition-all"><i data-lucide="rotate-ccw"></i></button>
                 </div>
-
-                <!-- Feedback Area -->
                 <div id="feedback" class="hidden mt-6 p-6 rounded-2xl flex items-center gap-4 animate-pop"></div>
-            </div>
-        </div>
-
-        <!-- Tip -->
-        <div class="mt-8 bg-white/50 backdrop-blur rounded-2xl p-6 border border-white text-xs text-slate-500">
-            <h3 class="flex items-center gap-2 font-bold text-slate-700 mb-4">
-                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500"></i> 遣唐使的智慧提示
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <span class="text-indigo-600 font-bold block mb-1">五段動詞變身法：</span>
-                    根據 a, i, u, e, o 的地圖座標切換尾音。注意接「て」時的促音、撥音與い音便。
-                </div>
-                <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <span class="text-indigo-600 font-bold block mb-1">一段動詞變身法：</span>
-                    規則最死！直接去掉結尾的「る」，零件直接裝上去就對了。
-                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // 常數定義
         const VERB_TYPES = { GODAN: '五段動詞', ICHIDAN: '一段動詞', KURU: 'カ行變格', SURU: 'サ行變格' };
         const FORMS = [
             { id: 'nai', name: '未然形 (否定)', row: 0, suffix: 'ない' },
@@ -125,38 +101,25 @@
             { kanji: '勉強', rootKana: '', tail: 'する', type: VERB_TYPES.SURU, mean: '學習' }
         ];
         const KANA_MAP = {
-            'く': ['か', 'き', 'く', 'け', 'こ'],
-            'ぐ': ['が', 'ぎ', 'ぐ', 'げ', 'ご'],
-            'む': ['ま', 'み', 'む', 'め', 'も'],
-            'つ': ['た', 'ち', 'つ', 'て', 'と'],
-            'す': ['さ', 'し', 'す', 'せ', 'そ'],
-            'る': ['ら', 'り', 'る', 'れ', 'ろ'],
-            'ぶ': ['ば', 'び', 'ぶ', 'べ', 'ぼ'],
-            'ぬ': ['な', 'に', 'ぬ', 'ね', 'の'],
+            'く': ['か', 'き', 'く', 'け', 'こ'], 'ぐ': ['が', 'ぎ', 'ぐ', 'げ', 'ご'],
+            'む': ['ま', 'み', 'む', 'め', 'も'], 'つ': ['た', 'ち', 'つ', 'て', 'と'],
+            'す': ['さ', 'し', 'す', 'せ', 'そ'], 'る': ['ら', 'り', 'る', 'れ', 'ろ'],
+            'ぶ': ['ば', 'び', 'ぶ', 'べ', 'ぼ'], 'ぬ': ['な', 'に', 'ぬ', 'ね', 'の'],
             'う': ['わ', 'い', 'う', 'え', 'お']
         };
 
         let currentVerb, currentForm, selectedStem = '', selectedSuffix = '', score = { correct: 0, total: 0 };
 
-        // 核心邏輯：計算正確組合
         function getCorrectAnswer() {
             const { kanji, rootKana, tail, type } = currentVerb;
             let s = '', suf = currentForm.suffix;
-
             if (type === VERB_TYPES.ICHIDAN) {
                 s = kanji + rootKana;
                 if (currentForm.id === 'dictionary') { s = kanji + rootKana + 'る'; suf = ''; }
                 else if (currentForm.id === 'ba') suf = 'れば';
                 else if (currentForm.id === 'ou') suf = 'よう';
             } else if (type === VERB_TYPES.KURU) {
-                const map = { 
-                    nai:['來(こ)','ない'], 
-                    masu:['來(き)','ます'], 
-                    dictionary:['來(く)る',''], 
-                    ba:['來(く)れ','ば'], 
-                    ou:['來(こ)','よう'], 
-                    te:['來(き)','て'] 
-                };
+                const map = { nai:['來(こ)','ない'], masu:['來(き)','ます'], dictionary:['來(く)る',''], ba:['來(く)れ','ば'], ou:['來(こ)','よう'], te:['來(き)','て'] };
                 [s, suf] = map[currentForm.id];
             } else if (type === VERB_TYPES.SURU) {
                 s = kanji + 'し';
@@ -164,7 +127,6 @@
                 else if (currentForm.id === 'ba') { s = kanji + 'すれ'; suf = 'ば'; }
                 else if (currentForm.id === 'ou') { s = kanji + 'しよ'; suf = 'う'; }
             } else {
-                // 五段動詞邏輯
                 const rows = KANA_MAP[tail];
                 if (currentForm.id === 'te') {
                     if (['う','つ','る'].includes(tail)) { s = kanji + rootKana + 'っ'; suf = 'て'; }
@@ -172,12 +134,8 @@
                     else if (tail === 'く') { s = kanji + rootKana + 'い'; suf = 'て'; }
                     else if (tail === 'ぐ') { s = kanji + rootKana + 'い'; suf = 'で'; }
                     else { s = kanji + rootKana + 'し'; suf = 'て'; }
-                } else if (currentForm.id === 'dictionary') {
-                    s = kanji + rootKana + tail;
-                    suf = '';
-                } else {
-                    s = kanji + rootKana + rows[currentForm.row];
-                }
+                } else if (currentForm.id === 'dictionary') { s = kanji + rootKana + tail; suf = ''; }
+                else { s = kanji + rootKana + rows[currentForm.row]; }
             }
             return { s, suf };
         }
@@ -186,112 +144,69 @@
             currentVerb = VERB_LIST[Math.floor(Math.random() * VERB_LIST.length)];
             currentForm = FORMS[Math.floor(Math.random() * FORMS.length)];
             selectedStem = ''; selectedSuffix = '';
-            
             document.getElementById('verb-display').innerText = `${currentVerb.kanji}${currentVerb.rootKana}${currentVerb.tail}`;
             document.getElementById('verb-type').innerText = currentVerb.type;
             document.getElementById('verb-mean').innerText = currentVerb.mean;
             document.getElementById('form-name').innerText = currentForm.name;
-            
-            resetDisplay();
-            renderStems();
-            renderSuffixes();
+            resetDisplay(); renderStems(); renderSuffixes();
         }
 
         function resetDisplay() {
             const sBox = document.getElementById('display-stem');
             const sufBox = document.getElementById('display-suffix');
-            sBox.innerText = '選擇語幹';
-            sBox.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300";
-            sufBox.innerText = '選擇接續';
-            sufBox.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300";
-            
+            sBox.innerText = '選擇語幹'; sBox.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300";
+            sufBox.innerText = '選擇接續'; sufBox.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-slate-200 flex items-center justify-center text-2xl md:text-3xl font-bold text-slate-300";
             document.getElementById('feedback').classList.add('hidden');
             document.getElementById('verb-header').className = "bg-indigo-600 p-8 text-white text-center relative transition-colors duration-500";
         }
 
         function renderStems() {
-            const container = document.getElementById('stem-options');
-            container.innerHTML = '';
-            let stems = [];
-            const { kanji, rootKana, tail, type } = currentVerb;
-            
-            if (type === VERB_TYPES.GODAN) {
-                stems = KANA_MAP[tail].map(k => kanji + rootKana + k);
-                stems.push(kanji + rootKana + 'っ', kanji + rootKana + 'ん', kanji + rootKana + 'い');
-            } else if (type === VERB_TYPES.ICHIDAN) {
-                stems = [kanji + rootKana, kanji + rootKana + 'る'];
-            } else if (type === VERB_TYPES.KURU) {
-                stems = ['來(こ)', '來(き)', '來(く)る', '來(く)れ'];
-            } else {
-                stems = [kanji + 'し', kanji + 'する', kanji + 'すれ', kanji + 'しよ'];
-            }
-
+            const container = document.getElementById('stem-options'); container.innerHTML = '';
+            let stems = []; const { kanji, rootKana, tail, type } = currentVerb;
+            if (type === VERB_TYPES.GODAN) { stems = KANA_MAP[tail].map(k => kanji + rootKana + k); stems.push(kanji + rootKana + 'っ', kanji + rootKana + 'ん', kanji + rootKana + 'い'); }
+            else if (type === VERB_TYPES.ICHIDAN) stems = [kanji + rootKana, kanji + rootKana + 'る'];
+            else if (type === VERB_TYPES.KURU) stems = ['來(こ)', '來(き)', '來(く)る', '來(く)れ'];
+            else stems = [kanji + 'し', kanji + 'する', kanji + 'すれ', kanji + 'しよ'];
             [...new Set(stems)].sort(() => Math.random() - 0.5).forEach(s => {
-                const btn = document.createElement('button');
-                btn.className = "option-btn px-4 py-2 bg-white border-2 border-slate-100 rounded-lg font-bold text-slate-600 hover:border-indigo-400";
-                btn.innerText = s;
-                btn.onclick = () => {
-                    selectedStem = s;
-                    const el = document.getElementById('display-stem');
-                    el.innerText = s;
-                    el.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-indigo-500 flex items-center justify-center text-2xl md:text-3xl font-bold text-indigo-600";
-                };
+                const btn = document.createElement('button'); btn.className = "px-4 py-2 bg-white border-2 border-slate-100 rounded-lg font-bold text-slate-600 hover:border-indigo-400";
+                btn.innerText = s; btn.onclick = () => { selectedStem = s; document.getElementById('display-stem').innerText = s; document.getElementById('display-stem').className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-indigo-500 flex items-center justify-center text-2xl md:text-3xl font-bold text-indigo-600"; };
                 container.appendChild(btn);
             });
         }
 
         function renderSuffixes() {
-            const container = document.getElementById('suffix-options');
-            container.innerHTML = '';
-            const list = ['ない', 'ます', 'れば', 'ば', 'よう', 'う', 'て', '對', 'で', '(無接續)'];
+            const container = document.getElementById('suffix-options'); container.innerHTML = '';
+            const list = ['ない', 'ます', 'れば', 'ば', 'よう', 'う', 'て', 'で', '(無接續)'];
             list.forEach(s => {
-                const btn = document.createElement('button');
-                btn.className = "option-btn px-4 py-2 bg-white border-2 border-slate-100 rounded-lg font-bold text-slate-600 hover:border-amber-400";
-                btn.innerText = s;
-                btn.onclick = () => {
-                    selectedSuffix = s;
-                    const el = document.getElementById('display-suffix');
-                    el.innerText = s;
-                    el.className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-amber-500 flex items-center justify-center text-2xl md:text-3xl font-bold text-amber-600";
-                };
+                const btn = document.createElement('button'); btn.className = "px-4 py-2 bg-white border-2 border-slate-100 rounded-lg font-bold text-slate-600 hover:border-amber-400";
+                btn.innerText = s; btn.onclick = () => { selectedSuffix = s; document.getElementById('display-suffix').innerText = s; document.getElementById('display-suffix').className = "min-w-[100px] md:min-w-[140px] h-16 border-b-4 border-amber-500 flex items-center justify-center text-2xl md:text-3xl font-bold text-amber-600"; };
                 container.appendChild(btn);
             });
         }
 
         document.getElementById('check-btn').onclick = () => {
             if (!selectedStem) return;
-            
             const ans = getCorrectAnswer();
             const realSuf = selectedSuffix === '(無接續)' ? '' : selectedSuffix;
             const isCorrect = (selectedStem === ans.s && realSuf === ans.suf);
-            
-            score.total++;
-            if (isCorrect) score.correct++;
-            
-            document.getElementById('accuracy').innerText = Math.round((score.correct / score.total) * 100) + '%';
-            
-            const feedback = document.getElementById('feedback');
-            feedback.classList.remove('hidden');
-            
+            score.total++; if (isCorrect) score.correct++;
+            document.getElementById('accuracy').innerText = Math.round((score.correct/score.total)*100) + '%';
+            const feedback = document.getElementById('feedback'); feedback.classList.remove('hidden');
             if (isCorrect) {
                 feedback.className = "mt-6 p-6 rounded-2xl flex items-center gap-4 bg-emerald-50 text-emerald-700 border border-emerald-200 animate-pop";
-                feedback.innerHTML = `<i data-lucide="check-circle" class="w-10 h-10"></i><div><p class="font-black text-lg">正確！</p><p class="text-sm opacity-80">零件組合：${ans.s}${ans.suf}</p></div>`;
+                feedback.innerHTML = `<i data-lucide="check-circle" class="w-10 h-10"></i><div><p class="font-black text-lg">正確！</p><p class="text-sm opacity-80">完美的零件組合：${ans.s}${ans.suf}</p></div>`;
                 document.getElementById('verb-header').className = "bg-emerald-600 p-8 text-white text-center relative transition-colors duration-500";
-                setTimeout(initVerb, 2000);
+                setTimeout(initVerb, 1500);
             } else {
                 feedback.className = "mt-6 p-6 rounded-2xl flex items-center gap-4 bg-rose-50 text-rose-700 border border-rose-200 animate-pop";
-                feedback.innerHTML = `<i data-lucide="x-circle" class="w-10 h-10"></i><div><p class="font-black text-lg">組合不完全</p><p class="text-sm opacity-80">正確原理：<span class="font-bold underline">${ans.s}</span> + <span class="font-bold underline">${ans.suf || '(無)'}</span><br><span class="text-xs italic mt-1 block">提示：${currentVerb.type}的「${currentForm.name}」需指向對應地圖座標。</span></p></div>`;
+                feedback.innerHTML = `<i data-lucide="x-circle" class="w-10 h-10"></i><div><p class="font-black text-lg">不對喔</p><p class="text-sm opacity-80">正確原理：<span class="font-bold underline">${ans.s}</span> + <span class="font-bold underline">${ans.suf || '(無)'}</span></p></div>`;
                 document.getElementById('verb-header').className = "bg-rose-600 p-8 text-white text-center relative transition-colors duration-500";
             }
             lucide.createIcons();
         };
 
         document.getElementById('next-btn').onclick = initVerb;
-
-        window.onload = () => {
-            initVerb();
-            lucide.createIcons();
-        };
+        window.onload = () => { initVerb(); lucide.createIcons(); };
     </script>
 </body>
 </html>
