@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文記號強化表：格助詞與強調詞</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .tab-active { border-bottom: 4px solid #4f46e5; color: #4f46e5; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <div id="app" class="max-w-4xl mx-auto p-4 md:p-8">
+        <!-- 導覽切換按鈕 -->
+        <div class="flex justify-end mb-4">
+            <a href="index.html" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-all shadow-sm">
+                <i data-lucide="arrow-right-left" class="w-3 h-3"></i> 切換至動詞練習
+            </a>
+        </div>
+
+        <!-- Header -->
+        <header class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-3 rounded-2xl text-white">
+                    <i data-lucide="layers" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black text-slate-900">日文記號強化練習</h1>
+                    <p class="text-sm text-slate-500 font-medium">格助詞(身分記號) & 強調詞(情緒零件)</p>
+                </div>
+            </div>
+            <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('table')" id="tab-table" class="px-6 py-2 rounded-lg font-bold text-sm transition-all tab-active">記憶對照表</button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-6 py-2 rounded-lg font-bold text-sm transition-all text-slate-500">閃卡測驗</button>
+            </div>
+        </header>
+
+        <!-- View 1: Reference Table -->
+        <div id="view-table" class="space-y-8 animate-in fade-in duration-500">
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-black uppercase">格助詞</span>
+                    <h2 class="text-xl font-bold">名詞的身分證</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="particle-grid"></div>
+            </section>
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-black uppercase">強調詞</span>
+                    <h2 class="text-xl font-bold">句子的情緒零件</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="emphasis-grid"></div>
+            </section>
+        </div>
+
+        <!-- View 2: Quiz Mode -->
+        <div id="view-quiz" class="hidden animate-in zoom-in duration-300">
+            <div class="max-w-md mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-xl border border-slate-200 text-center">
+                    <span id="quiz-type" class="px-3 py-1 bg-slate-100 text-slate-500 rounded-full text-[10px] font-black uppercase">載入中</span>
+                    <div id="quiz-question" class="text-8xl font-black text-indigo-600 my-8">...</div>
+                    <div id="quiz-answer" class="hidden mb-10 p-6 bg-indigo-50 rounded-2xl border-2 border-indigo-100">
+                        <h3 id="ans-main" class="text-3xl font-black text-indigo-900 mb-2">答案</h3>
+                        <p id="ans-detail" class="text-slate-600"></p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="show-ans-btn" onclick="showAnswer()" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-black shadow-lg">顯示答案</button>
+                        <button onclick="nextQuiz()" class="px-6 py-4 bg-slate-100 text-slate-500 rounded-2xl"><i data-lucide="skip-forward"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PARTICLES = [
+            { sign: 'が', meaning: '主語', detail: '定義動作的主角。' },
+            { sign: 'の', meaning: '之/所屬', detail: '名詞修飾名詞。' },
+            { sign: 'を', meaning: '受詞', detail: '動作作用的對象。' },
+            { sign: 'に', meaning: '時間/地點', detail: '靜態存在的點。' },
+            { sign: 'で', meaning: '場所/工具', detail: '動作發生的場所。' }
+        ];
+        const EMPHASIS = [
+            { sign: 'も', meaning: '也/強調多', detail: '列舉相同。' },
+            { sign: 'こそ', meaning: '正是', detail: '強烈的排他性。' },
+            { sign: 'しか', meaning: '只有', detail: '後接否定。' }
+        ];
+        const ALL_DATA = [...PARTICLES, ...EMPHASIS];
+        let currentQuizIndex = 0;
+
+        function initTable() {
+            const pGrid = document.getElementById('particle-grid');
+            const eGrid = document.getElementById('emphasis-grid');
+            PARTICLES.forEach(p => pGrid.innerHTML += createCard(p, 'bg-amber-50', 'text-amber-700'));
+            EMPHASIS.forEach(e => eGrid.innerHTML += createCard(e, 'bg-indigo-50', 'text-indigo-700'));
+        }
+        function createCard(item, bg, text) {
+            return `<div class="bg-white p-5 rounded-2xl border border-slate-200"><div class="flex items-center gap-3 mb-2"><span class="${bg} ${text} w-10 h-10 flex items-center justify-center rounded-lg text-xl font-black">${item.sign}</span><h3 class="font-black text-slate-800">${item.meaning}</h3></div><p class="text-xs text-slate-500">${item.detail}</p></div>`;
+        }
+        function switchTab(tab) {
+            document.getElementById('view-table').classList.toggle('hidden', tab !== 'table');
+            document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
+            document.getElementById('tab-table').classList.toggle('tab-active', tab === 'table');
+            document.getElementById('tab-quiz').classList.toggle('tab-active', tab === 'quiz');
+            if (tab === 'quiz') nextQuiz();
+        }
+        function nextQuiz() {
+            currentQuizIndex = Math.floor(Math.random() * ALL_DATA.length);
+            const item = ALL_DATA[currentQuizIndex];
+            document.getElementById('quiz-type').innerText = PARTICLES.includes(item) ? '格助詞' : '強調詞';
+            document.getElementById('quiz-question').innerText = item.sign;
+            document.getElementById('quiz-answer').classList.add('hidden');
+            document.getElementById('show-ans-btn').classList.remove('hidden');
+        }
+        function showAnswer() {
+            const item = ALL_DATA[currentQuizIndex];
+            document.getElementById('ans-main').innerText = item.meaning;
+            document.getElementById('ans-detail').innerText = item.detail;
+            document.getElementById('quiz-answer').classList.remove('hidden');
+            document.getElementById('show-ans-btn').classList.add('hidden');
+        }
+        window.onload = () => { initTable(); lucide.createIcons(); };
+    </script>
+</body>
+</html>
